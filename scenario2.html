@@ -1,0 +1,130 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>Dark Mode Toggle</title>
+
+<style>
+:root {
+    --bg: #f2f4ff;
+    --text: #222222;
+    --card: #ffffff;
+    --accent: #3975c6;
+}
+
+body.dark {
+    --bg: #11141e;
+    --text: #ffffff;
+    --card: #1e2638;
+    --accent: #8aaeff;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: Arial;
+    margin: 0;
+    padding: 30px;
+    transition: 0.3s;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 800px;
+    margin: auto;
+}
+
+button {
+    background: var(--card);
+    color: var(--accent);
+    border: 1px solid var(--accent);
+    border-radius: 20px;
+    padding: 10px 20px;
+    cursor: pointer;
+}
+
+.container {
+    max-width: 800px;
+    margin: 25px auto;
+}
+
+.card {
+    background: var(--card);
+    color: var(--text);
+    padding: 25px;
+    margin-bottom: 20px;
+    border-radius: 12px;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.15);
+}
+
+.card h3 {
+    color: var(--accent);
+}
+
+.date {
+    font-size: 13px;
+    color: gray;
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">
+    <h2>My Blog</h2>
+    <button id="toggleBtn">Dark mode</button>
+</div>
+
+<div class="container">
+
+    <div class="card">
+        <h3>Learning HTML the Easy Way</h3>
+        <p class="date">12 Nov 2026 • 3 min read</p>
+        <p>
+            HTML gives structure to a web page.
+            Start with headings, paragraphs and lists,
+            then slowly add images and links.
+        </p>
+    </div>
+
+    <div class="card">
+        <h3>Why CSS Variables Are Useful</h3>
+        <p class="date">8 Nov 2026 • 4 min read</p>
+        <p>
+            With CSS variables you can change
+            the colours of a whole website
+            by editing only a few lines.
+        </p>
+    </div>
+
+</div>
+
+<script>
+let button = document.getElementById("toggleBtn");
+
+if (localStorage.getItem("theme") === "dark") {
+    document.body.classList.add("dark");
+    button.innerHTML = "Light mode";
+}
+
+button.addEventListener("click", function() {
+
+    document.body.classList.toggle("dark");
+
+    if (document.body.classList.contains("dark")) {
+        button.innerHTML = "Light mode";
+        localStorage.setItem("theme", "dark");
+    }
+
+    else {
+        button.innerHTML = "Dark mode";
+        localStorage.setItem("theme", "light");
+    }
+
+});
+</script>
+
+</body>
+</html>

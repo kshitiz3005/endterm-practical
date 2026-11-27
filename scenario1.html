@@ -1,0 +1,151 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>Travel Gallery</title>
+
+<style>
+body {
+    font-family: Arial;
+    background: #f0f2ff;
+    text-align: center;
+}
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    width: 70%;
+    margin: auto;
+}
+
+.tile {
+    height: 150px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: bold;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.tile:hover {
+    transform: scale(1.05);
+}
+
+.mountain {
+    background: linear-gradient(135deg, #36c6a0, #1765a0);
+}
+
+.beach {
+    background: linear-gradient(135deg, #25c7dd, #5275dd);
+}
+
+.forest {
+    background: linear-gradient(135deg, #55ad32, #a3df58);
+}
+
+.desert {
+    background: linear-gradient(135deg, #ff8c00, #ffcc00);
+}
+
+.city {
+    background: linear-gradient(135deg, #49336d, #6674a5);
+}
+
+.lake {
+    background: linear-gradient(135deg, #00c4df, #0875ef);
+}
+
+.lightbox {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.hidden {
+    display: none;
+}
+
+.big-tile {
+    width: 55%;
+    height: 250px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 30px;
+    font-weight: bold;
+}
+
+.close {
+    position: absolute;
+    top: 25px;
+    right: 35px;
+    color: white;
+    font-size: 35px;
+    cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<h2>Travel Gallery</h2>
+
+<div class="gallery">
+    <div class="tile mountain">Mountain</div>
+    <div class="tile beach">Beach</div>
+    <div class="tile forest">Forest</div>
+    <div class="tile desert">Desert</div>
+    <div class="tile city">City</div>
+    <div class="tile lake">Lake</div>
+</div>
+
+<div id="lightbox" class="lightbox hidden">
+    <span class="close" id="close">&times;</span>
+    <div id="bigTile" class="big-tile"></div>
+</div>
+
+<script>
+let tiles = document.querySelectorAll(".tile");
+let lightbox = document.getElementById("lightbox");
+let bigTile = document.getElementById("bigTile");
+let close = document.getElementById("close");
+
+tiles.forEach(function(tile) {
+    tile.addEventListener("click", function() {
+        bigTile.innerHTML = tile.innerHTML;
+        bigTile.className = "big-tile " + tile.classList[1];
+        lightbox.classList.remove("hidden");
+    });
+});
+
+close.addEventListener("click", function() {
+    lightbox.classList.add("hidden");
+});
+
+lightbox.addEventListener("click", function(e) {
+    if (e.target === lightbox) {
+        lightbox.classList.add("hidden");
+    }
+});
+
+document.addEventListener("keydown", function(e) {
+    if (e.key === "Escape") {
+        lightbox.classList.add("hidden");
+    }
+});
+</script>
+
+</body>
+</html>
